@@ -7,7 +7,7 @@ tags: ["three.js", "graphics", "physics"]
 ShowToc: false
 ---
 
-I vibe-coded another slopper, this time yet another black hole render/visualizer, but this one is "mine". It's a three.js app where you can orbit around a stationary or rotating blackhole, see objects float around and into it, and turn on a bunch of grids and orbit lines to try and make sense of what is going on. You can play with it **[here](https://1danielcoelho.github.io/Blackhole/)**, and it looks like this:
+I vibe-coded another slopper, this time yet another black hole render/visualizer, but this one is "mine". It's a three.js app where you can orbit around a stationary or rotating black hole, see objects float around and into it, and turn on a bunch of grids and orbit lines to try and make sense of what is going on. You can play with it **[here](https://1danielcoelho.github.io/Blackhole/)**, and it looks like this:
 
 [![Base screenshot](screenshot.jpg)](screenshot.jpg)
 
@@ -26,7 +26,7 @@ A clock and a beach ball falling into it, getting redder, darker and slowing dow
 If you have a rotating black hole and turn off the color shifting and beaming, you can see the ball "freeze" at the event horizon, and then get smeared around as it spins:
 [![A beach ball frozen at the event horizon of a rotating black hole](frozen.gif)](frozen.gif)
 
-Going from stationary to maximum spin. As I understand it the frame dragging around it means the disk can get a lot closer and hotter, and the actual black hole shadow (the literal "black hole" gets a bit distorted and stops looking like a perfect circle):
+Going from stationary to maximum spin. As I understand it the frame dragging around it means the disk can get a lot closer and hotter, and the actual black hole shadow (the literal "black hole") gets a bit distorted and stops looking like a perfect circle:
 [![Increasing the spin of the black hole](spin.gif)](spin.gif)
 
 Just looking at the disk from different angles:
@@ -44,7 +44,7 @@ Some references for different aspects of the app:
 
 Some caveats:
 - The clouds on the accretion disk are just some noise and not an actual fluid simulation. I'm told that how fast it moves and how the heat is spread out follow the real behaviors, more or less;
-- The planets and clocks are very large (~4 times the radius of Jupiter) so that we can easily see the distortions. It goes without saying they'd be ripped apart very quickly in "reality", but are indestructible here;
+- The planets and clocks are very large (~2-4 times the radius of Jupiter) so that we can easily see the distortions. It goes without saying they'd be ripped apart very quickly in "reality", but are indestructible here;
 
 It's open source and on GitHub [here](https://github.com/1danielcoelho/Blackhole).
 
