@@ -3,7 +3,7 @@ title: "Dropping clocks into a black hole"
 date: 2026-12-26
 slug: "blackhole"
 description: "Small demo where you can look around a spinning black hole with an accretion disk, and drop things into it to see the effects of light bending, redshift and time dilation"
-tags: ["three.js", "graphics", "physics"]
+tags: ["app", "three.js", "graphics", "physics"]
 ShowToc: false
 ---
 

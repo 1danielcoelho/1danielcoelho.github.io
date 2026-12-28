@@ -3,7 +3,7 @@ title: "Browser-based Unreal Engine UAsset viewer"
 date: 2026-08-30
 slug: "uasset-viewer"
 description: "A fully client-side tool for inspecting Unreal Engine .uasset and .umap files: annotated hex view, parsed summary, search, and no uploads"
-tags: ["unreal", "typescript"]
+tags: ["app", "unreal", "typescript"]
 ShowToc: false
 ---
 

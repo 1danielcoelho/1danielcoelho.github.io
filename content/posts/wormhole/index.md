@@ -3,7 +3,7 @@ title: "Walking through a wormhole"
 date: 2026-12-27
 slug: "wormhole"
 description: "Small demo where you can walk through a wormhole and get a feel for how it curves space and distorts light"
-tags: ["three.js", "graphics", "physics"]
+tags: ["app", "three.js", "graphics", "physics"]
 ShowToc: false
 ---
 

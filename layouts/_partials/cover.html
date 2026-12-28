@@ -1,0 +1,25 @@
+{{/* Post thumbnails: the square on the left of each tile, on every page that lists posts.
+     Styled by assets/css/extended/thumbnails.css.
+
+     Shadows PaperMod's own cover.html, because that is the one hook its list.html has inside a
+     tile, so the much longer list.html doesn't need to be copied. The cost is that PaperMod's
+     `cover:` frontmatter does nothing here.
+
+     The image is `thumbnail.<anything>` in the post's folder, cropped to a square around its
+     centre. Without one the tile gets a placeholder, so that all of them line up. */}}
+{{- if not .IsSingle }}
+{{- with .cxt.Resources.GetMatch "thumbnail.*" }}
+<div class="entry-thumb">
+    {{- if eq .MediaType.SubType "svg" }}
+    <img src="{{ .RelPermalink }}" alt="" loading="lazy">
+    {{- else }}
+    {{- /* Twice the size it is shown at, for high-DPI screens */}}
+    {{- with .Fill "240x240 Center q85" }}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+    {{- end }}
+    {{- end }}
+</div>
+{{- else }}
+<div class="entry-thumb entry-thumb-blank"></div>
+{{- end }}
+{{- end }}

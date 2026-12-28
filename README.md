@@ -36,6 +36,18 @@ site and publishes it — usually live in about a minute. Nothing is built local
 `slug` sets the URL (`/my-post-slug/`). Never change it on an existing post — that
 breaks its links.
 
+### Thumbnail
+
+Optional: put a `thumbnail.jpg` (or `.png`, `.webp`, ...) in the post's folder. It shows up on
+the left of the post's tile, and as the image in link previews. It's cropped to a square
+around its centre, and shown at 120px, so anything from 240x240 up is fine. Posts without one
+get a blank placeholder.
+
+### The `app` tag
+
+Add `"app"` to the `tags` of posts about an app people can try out, so that they are all
+listed on <https://1danielcoelho.github.io/tags/app/>.
+
 ## Markdown reference
 
 Everything below is verified working on this site.

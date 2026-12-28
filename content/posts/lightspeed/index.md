@@ -3,7 +3,7 @@ title: "Walking around at nearly the speed of light"
 date: 2026-12-24
 slug: "lightspeed"
 description: "Small demo where you can see the visual distortions caused by moving around near the speed of light, such as color shifting, length contraction and beaming"
-tags: ["three.js", "graphics", "physics"]
+tags: ["app", "three.js", "graphics", "physics"]
 ShowToc: false
 ---
 
