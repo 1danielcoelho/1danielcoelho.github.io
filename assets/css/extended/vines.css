@@ -1,103 +1,94 @@
 /* ---------------------------------------------------------------------------
-   Vines — decorative growth up the left gutter.
+   Ivy over a concrete wall, in the page margins.
 
-   Sits entirely OUTSIDE the 768px content column, so nothing is ever drawn
-   behind text and reading contrast is unchanged.
+   Purely decorative, and never behind text or anything clickable. The ivy grows
+   from the corners and along the top, and stops short of the menu and scrollbar.
+   Nothing repeats except the wall, so long posts are bare wall in the middle.
 
-   Nine independent layers, one per vine, each tiling vertically. Giving each a
-   different height is what staggers where they finish: they all start at the top
-   and stop at different points down the page, the last just short of the bottom.
-
-   Markup comes from layouts/_partials/extend_footer.html, which shadows
-   PaperMod's own empty hook — no theme file is modified, so this survives
-   `git submodule update`.
-
-   The SVGs carry their own colours (that is what allows per-leaf variation), so
-   they are used as background images, not masks. Regenerate them with
-   `python tools/vines.py`.
+   Markup: layouts/_partials/extend_footer.html (shadows PaperMod's empty hook).
+   Art: `python tools/ivy.py`. The colours are baked into the SVGs and have to
+   read on both the light and dark backgrounds.
    --------------------------------------------------------------------------- */
 
-:root {
-    --vine-width: 150px;
-    --vine-tile: 1200px;   /* must match H in tools/vines.py */
-    --vine-brightness: 1;
-}
-
-:root[data-theme="dark"] {
-    /* The baked colours are mid-tones that read on both backgrounds; dark just
-       wants a touch more lift. */
-    --vine-brightness: 1.08;
-}
-
+/* Own stacking context, so the decoration can sit at -1: above the page colour,
+   below everything else. */
 body {
     position: relative;
+    isolation: isolate;
+}
+
+.vines,
+.wall {
+    display: none;             /* enabled by the width query below */
+    position: absolute;
+    inset: 0;                  /* spans the whole page, not just the viewport */
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .vines {
-    display: none;             /* enabled by the width query below */
-    position: absolute;
-    top: 0;
-    bottom: 0;                 /* top+bottom, not height: spans the whole page */
-    left: 0;
-    width: var(--vine-width);
-    overflow: hidden;
-    pointer-events: none;      /* never intercept clicks or text selection */
-    filter: brightness(var(--vine-brightness));
+    /* Scales with the margin, so it can't reach the 768px text column. */
+    --corner: min(260px, calc(50% - 408px)) auto;
+    background:
+        url("/ivy-top.svg") 0 0 / var(--corner) no-repeat,
+        url("/ivy-bottom.svg") 0 100% / var(--corner) no-repeat,
+        /* 1700px wide, so -585px puts its right end 265px right of centre. The
+           menu starts 289px right of centre: recheck if menu entries change. */
+        url("/ivy-fringe.svg") calc(50% - 585px) 0 / 1700px auto no-repeat;
 }
 
-.vine {
+/* One strip of wall per margin, faded into the page colour before the text. */
+.wall { --bg: var(--theme); }
+.list .wall { --bg: var(--code-bg); }                       /* list pages differ in light mode */
+:root[data-theme="dark"] .list .wall { --bg: var(--theme); }
+:root:not([data-theme="dark"]) .wall { opacity: 0.4; }
+
+.wall::before,
+.wall::after {
+    content: "";
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
-    background-repeat: repeat-y;
-    background-size: var(--vine-width) var(--vine-tile);
-    /* No fade: the background is simply clipped at the element's bottom edge, so
-       each vine stops outright instead of dissolving. */
+    bottom: 0;
+    width: calc(50% - 400px);
 }
 
-/* Where each vine stops. Two rules govern these numbers:
+.wall::before {
+    left: 0;
+    background: linear-gradient(90deg, transparent 45%, var(--bg)), url("/wall.svg");
+}
 
-   1. Spread them across the WHOLE page, not just the lower half. A couple stop
-      near the top, a couple around the middle, the rest trail off below, so the
-      growth thins out gradually instead of all cutting out at once near the end.
-   2. Keep the spacing uneven. Evenly spaced stops read as a deliberate gradient;
-      the gaps below are deliberately lumpy (44/52 nearly pair up, 26 sits alone)
-      so it reads as growth instead.
+.wall::after {
+    right: 0;
+    background: linear-gradient(270deg, transparent 45%, var(--bg)), url("/wall.svg") top right;
+}
 
-   Sorted, the stops are 8 15 26 44 52 68 83 91 97 — but they are assigned to the
-   vines out of order, because a monotonic left-to-right sequence reads as a
-   wedge. Heights are CSS-only; changing them does NOT require rerunning
-   tools/vines.py. */
-.vine-1 { height: 97%; background-image: url("/vine-1.svg"); }
-.vine-2 { height: 44%; background-image: url("/vine-2.svg"); }
-.vine-3 { height: 83%; background-image: url("/vine-3.svg"); }
-.vine-4 { height: 15%; background-image: url("/vine-4.svg"); }
-.vine-5 { height: 91%; background-image: url("/vine-5.svg"); }
-.vine-6 { height: 26%; background-image: url("/vine-6.svg"); }
-.vine-7 { height: 68%; background-image: url("/vine-7.svg"); }
-.vine-8 { height: 52%; background-image: url("/vine-8.svg"); }
-/* Rightmost, nearest the text column: a short shoot that stops almost at once. */
-.vine-9 { height:  8%; background-image: url("/vine-9.svg"); }
-
-/* Content column is 768px. Only show the vines once the gutter can hold them
-   at full width without crowding the text: 768 + 2 * 150 = 1068. */
 @media screen and (min-width: 1100px) {
-    .vines {
+    .vines,
+    .wall {
         display: block;
     }
 }
 
-/* Decorative only — drop them when the reader has asked for higher contrast,
-   and never spend ink on them. */
-@media (prefers-contrast: more) {
-    .vines {
-        display: none;
+/* The clump between the menu (ends 508px right of centre) and the scrollbar,
+   once there's room for it. */
+@media screen and (min-width: 1440px) {
+    .vines::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 20px;
+        width: min(330px, calc(50% - 560px));
+        height: 330px;
+        background: url("/ivy-right.svg") 0 0 / 100% auto no-repeat;
     }
 }
 
-@media print {
-    .vines {
+/* Drop it all when the reader asked for higher contrast. (Print never matches the
+   `screen` queries above.) */
+@media (prefers-contrast: more) {
+    .vines,
+    .wall {
         display: none;
     }
 }
