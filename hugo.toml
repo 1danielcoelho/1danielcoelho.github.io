@@ -71,6 +71,14 @@ pagination.pagerSize = 10
   [[params.socialIcons]]
     name = "rss"
     url = "index.xml"
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:1danielcoelho@gmail.com"
+  [[params.socialIcons]]
+    name = "cv"
+    title = "CV"
+    url = "/assets/cv.pdf"
+    download = "Daniel Coelho - CV.pdf"
 
   [params.assets]
     favicon = "/favicon.ico"
@@ -90,11 +98,6 @@ pagination.pagerSize = 10
   url = "/"
   weight = 5
 
-[[menu.main]]
-  identifier = "posts"
-  name = "Posts"
-  url = "/posts/"
-  weight = 10
 [[menu.main]]
   identifier = "tags"
   name = "Tags"

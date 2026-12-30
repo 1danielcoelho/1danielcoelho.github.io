@@ -1,0 +1,15 @@
+{{- /* Shadows PaperMod's version, which opens every icon in a new tab. That's wrong for
+       mailto: links and downloads, so those skip target="_blank". Setting `download` on an
+       icon in hugo.toml makes it a download, saved under that filename. */ -}}
+<div class="social-icons" {{ with .align}}align="{{.}}" {{- end }}>
+    {{- range site.Params.socialIcons }}
+    {{- $url := trim .url " " }}
+    <a href="{{ $url | safeURL }}"
+        {{- if .download }} download="{{ .download }}"
+        {{- else if not (hasPrefix $url "mailto:") }} target="_blank" rel="noopener noreferrer me"
+        {{- end }}
+        title="{{ (.title | default .name) | title }}">
+        {{ partial "svg.html" . }}
+    </a>
+    {{- end }}
+</div>
