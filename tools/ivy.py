@@ -1,4 +1,4 @@
-"""Generates the ivy and concrete wall in the page margins: static/ivy-*.svg, static/wall.svg.
+"""Generates the ivy in the page margins: static/ivy-*.svg.
 
 The ivy is grown by a small random walk: runners wander, branch and shrink towards their
 tips. Leaves point roughly down and overlap like shingles, in three layers: dark at the
@@ -124,19 +124,9 @@ def right():
                       (252, .2, 80), (282, -.2, 40)): v.runner(x, -12, ang, n, 19, 1e9, 1.9)
     return v
 
-def wall():
-    # one cast-concrete panel: seams, tie holes with a lit lower lip
-    hole = lambda x, y: (f'<circle cx="{x}" cy="{y}" r="5" fill="#000" opacity=".22"/>'
-                         f'<path d="M{x-5} {y}a5 5 0 0 0 10 0" fill="none" stroke="#fff" opacity=".2"/>')
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="380" height="560" viewBox="0 0 380 560">'
-            '<path d="M0 .5H380M379.5 0V560" stroke="#000" opacity=".2"/><path d="M0 1.5H380M.5 0V560" stroke="#fff" opacity=".07"/>'
-            + "".join(hole(x, y) for x in (62, 318) for y in (92, 468)) +
-            '</svg>')
-
 if __name__ == "__main__":
     out = pathlib.Path(__file__).resolve().parent.parent / "static"
     import gzip
-    (out / 'wall.svg').write_text(wall(), encoding='utf-8')
     for name, v in (("ivy-top", top()), ("ivy-bottom", bottom()), ("ivy-fringe", fringe()), ("ivy-right", right())):
         s = v.svg(); (out / f"{name}.svg").write_text(s, encoding="utf-8")
         print(name, len(s), "bytes,", len(gzip.compress(s.encode())), "gzipped,", sum(map(len, v.leaves.values())), "leaves")

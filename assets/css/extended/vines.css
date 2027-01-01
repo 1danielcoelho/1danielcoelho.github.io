@@ -1,9 +1,9 @@
 /* ---------------------------------------------------------------------------
-   Ivy over a concrete wall, in the page margins.
+   Ivy in the page margins.
 
    Purely decorative, and never behind text or anything clickable. The ivy grows
    from the corners and along the top, and stops short of the menu and scrollbar.
-   Nothing repeats except the wall, so long posts are bare wall in the middle.
+   Nothing repeats, so the margins of long posts are bare in the middle.
 
    Markup: layouts/_partials/extend_footer.html (shadows PaperMod's empty hook).
    Art: `python tools/ivy.py`. The colours are baked into the SVGs and have to
@@ -17,17 +17,14 @@ body {
     isolation: isolate;
 }
 
-.vines,
-.wall {
+.vines {
     display: none;             /* enabled by the width query below */
     position: absolute;
     inset: 0;                  /* spans the whole page, not just the viewport */
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-}
 
-.vines {
     /* Scales with the margin, so it can't reach the 768px text column. */
     --corner: min(260px, calc(50% - 408px)) auto;
     background:
@@ -38,34 +35,8 @@ body {
         url("/ivy-fringe.svg") calc(50% - 585px) 0 / 1700px auto no-repeat;
 }
 
-/* One strip of wall per margin, faded into the page colour before the text. */
-.wall { --bg: var(--theme); }
-.list .wall { --bg: var(--code-bg); }                       /* list pages differ in light mode */
-:root[data-theme="dark"] .list .wall { --bg: var(--theme); }
-:root:not([data-theme="dark"]) .wall { opacity: 0.4; }
-
-.wall::before,
-.wall::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: calc(50% - 400px);
-}
-
-.wall::before {
-    left: 0;
-    background: linear-gradient(90deg, transparent 45%, var(--bg)), url("/wall.svg");
-}
-
-.wall::after {
-    right: 0;
-    background: linear-gradient(270deg, transparent 45%, var(--bg)), url("/wall.svg") top right;
-}
-
 @media screen and (min-width: 1100px) {
-    .vines,
-    .wall {
+    .vines {
         display: block;
     }
 }
@@ -84,11 +55,10 @@ body {
     }
 }
 
-/* Drop it all when the reader asked for higher contrast. (Print never matches the
+/* Drop it when the reader asked for higher contrast. (Print never matches the
    `screen` queries above.) */
 @media (prefers-contrast: more) {
-    .vines,
-    .wall {
+    .vines {
         display: none;
     }
 }
